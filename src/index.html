@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HELIO</title><link rel="stylesheet" href="style.css"><script type="module" src="client.js"></script></head>
+<body><main><header><img class="sun" src="icons/icon-32.png" width="30" height="30" alt=""><strong>HELIO</strong><small>VALMAC</small></header>
+<section class="card" id="overview">
+<h1 id="status">HELIO</h1>
+<label class="row"><span id="globalLabel"></span><input id="enabled" type="checkbox" role="switch" disabled></label>
+<div id="siteRow"><label class="row"><span id="siteLabel"></span><input id="site" type="checkbox" role="switch" disabled></label><p id="domain"></p></div>
+<details id="repairPanel" hidden><summary id="repairTitle"></summary>
+<form id="trialForm">
+<label for="target" id="targetLabel"></label>
+<input id="target" list="knownDomains" maxlength="253" placeholder="example.com" autocomplete="off" required>
+<datalist id="knownDomains"></datalist>
+<label for="kind" id="kindLabel"></label><select id="kind"></select>
+<button id="tryRule"></button>
+</form>
+<p id="trialStatus" role="status"></p>
+<div class="actions"><button id="keepTrial" hidden></button><button id="stopTrial" hidden></button></div>
+<button id="diagnose"></button><ul id="diagnosis" aria-live="polite"></ul>
+</details>
+<div class="count"><output id="total">–</output><span id="countLabel"></span></div>
+</section>
+<section class="card" id="preferences" hidden>
+<h2 id="settingsTitle"></h2>
+<label class="row"><span id="themeLabel"></span><select id="theme"><option value="system"></option><option value="light"></option><option value="dark"></option></select></label>
+<label class="row"><span id="languageLabel"></span><select id="language"><option value="auto"></option><option value="ru">Русский</option><option value="en">English</option></select></label>
+<form id="exceptions"><label for="host" id="exceptionsLabel"></label><div class="row"><input id="host" type="text" maxlength="253" placeholder="example.com" autocomplete="off" spellcheck="false" required><button id="add"></button></div></form>
+<ul id="list"></ul>
+<h3 id="savedTitle"></h3><ul id="savedRepairs"></ul>
+<h3 id="packTitle"></h3>
+<label for="packFile" id="packLabel"></label><input id="packFile" type="file" accept=".json,application/json">
+<div id="preview" hidden><p id="previewSummary" role="status"></p><details><summary id="diffTitle"></summary><ul id="diffRows"></ul></details><button id="applyPack"></button></div>
+<button id="rollbackPack"></button><button id="reset" type="button"></button>
+</section>
+<p id="notice" role="status"></p><footer><a id="settingsLink" href="index.html?settings"></a><small id="versions"></small></footer>
+</main></body></html>

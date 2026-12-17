@@ -1,0 +1,3 @@
+# Security review
+
+Source review and automated checks covered CSP, permission inventory, filter bounds, invalid state, legacy migration, session and persistent exception scope, old rule cleanup and recovery under simulated storage failure. No runtime npm packages are present. Browser integration, store eligibility and independent security audit are separate acceptance items. Broad HTTP(S) content-script access enables cosmetic filtering. activeTab reads the selected tab URL after invoking the popup. DNR feedback supports the unpacked local counter and the popup diagnostic. See THREAT_MODEL.md for residual risk.

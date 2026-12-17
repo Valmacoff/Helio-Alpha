@@ -1,0 +1,11 @@
+{
+  "name": "valmac-helio",
+  "version": "0.2.1-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/check.mjs"
+  }
+}

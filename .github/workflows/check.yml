@@ -1,0 +1,24 @@
+name: Check HELIO
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - name: Scan tracked source for common secret patterns
+        run: |
+          if git grep -IlE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[A-Z0-9]{16}' -- ':!.github/workflows/check.yml'; then exit 1; fi
+      - run: npm run build
+      - run: node scripts/hashes.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: helio-lab-extension
+          path: |
+            dist/
+            SHA256SUMS
